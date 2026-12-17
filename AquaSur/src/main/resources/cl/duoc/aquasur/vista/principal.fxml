@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.aquasur.controller.PrincipalController">
+ <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+ <Label text="AquaSur · Gestión de servicios" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+ <Label text="Clientes" style="-fx-font-size: 18;"/>
+ <GridPane hgap="10" vgap="10">
+  <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/><TextField fx:id="rut" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+  <Label text="Nombres" GridPane.rowIndex="0" GridPane.columnIndex="2"/><TextField fx:id="nombres" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+  <Label text="Apellidos" GridPane.rowIndex="1" GridPane.columnIndex="0"/><TextField fx:id="apellidos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+  <Label text="Teléfono" GridPane.rowIndex="1" GridPane.columnIndex="2"/><TextField fx:id="telefono" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+  <Label text="Correo" GridPane.rowIndex="2" GridPane.columnIndex="0"/><TextField fx:id="correo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+ </GridPane>
+ <HBox spacing="8"><Button text="Guardar" onAction="#guardar"/><Button text="Limpiar" onAction="#limpiar"/><Button text="Eliminar" onAction="#eliminar"/></HBox>
+ <TextField fx:id="busqueda" promptText="Buscar por RUT, nombres o apellidos"/>
+ <TableView fx:id="tabla" VBox.vgrow="ALWAYS"><columns>
+  <TableColumn fx:id="colRut" text="RUT" prefWidth="130"/><TableColumn fx:id="colNombres" text="Nombres" prefWidth="160"/><TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="160"/><TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="150"/><TableColumn fx:id="colCorreo" text="Correo" prefWidth="220"/>
+ </columns></TableView>
+ <Button text="Consultar órdenes" onAction="#abrirOrdenes"/>
+</VBox>

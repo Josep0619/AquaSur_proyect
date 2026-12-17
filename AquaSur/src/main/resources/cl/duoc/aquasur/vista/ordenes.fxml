@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.aquasur.controller.OrdenesController">
+ <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+ <Label text="Órdenes de servicio" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+ <HBox spacing="10"><TextField fx:id="buscar" promptText="Buscar código o cliente" HBox.hgrow="ALWAYS"/><ComboBox fx:id="estado"/><Button text="Actualizar" onAction="#cargar"/></HBox>
+ <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS"><columns>
+ <TableColumn fx:id="codigo" text="Código" prefWidth="100"/><TableColumn fx:id="cliente" text="Cliente" prefWidth="180"/><TableColumn fx:id="fecha" text="Fecha" prefWidth="100"/><TableColumn fx:id="servicio" text="Servicio" prefWidth="120"/><TableColumn fx:id="modalidad" text="Modalidad" prefWidth="100"/><TableColumn fx:id="estadoCol" text="Estado" prefWidth="100"/><TableColumn fx:id="valor" text="Valor final" prefWidth="110"/>
+ </columns></TableView>
+ <Label fx:id="resumen"/>
+ <HBox spacing="8"><Button text="Nueva orden" onAction="#nueva"/><Button text="Detalle" onAction="#verDetalle"/><Button text="Modificar" onAction="#modificar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Marcar entregada" onAction="#entregar"/></HBox>
+</VBox>
